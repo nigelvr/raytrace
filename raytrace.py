@@ -11,8 +11,6 @@ EDGE_RADIUS = 0.04
 
 
 class Vec3:
-    __slots__ = ("x", "y", "z")
-
     def __init__(self, x, y, z):
         self.x, self.y, self.z = x, y, z
 
@@ -63,8 +61,6 @@ def get_edges(geom):
 LIGHT_POSITION = Vec3(-3, 5, -2)
 
 class Ray:
-    __slots__ = ("origin", "direction")
-
     def __init__(self, origin, direction):
         self.origin = origin
         self.direction = direction
