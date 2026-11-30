@@ -1,0 +1,31 @@
+Basic strategy:
+
+Setup the camera centered at the origin (0,0,0). Coordiante system is: y is up,
+z is forward, and x is to the right.
+
+R(t) = O+tD
+E(u) = P + u * (Q - P)
+
+Solve for t and u such that R(t) is close to E(u) within EDGE_RADIUS
+Set F(s,t) = |R(t) - E(u)|^2 and minimize it with respect to s and t
+
+(1) P=Q: f(t) = |O+td-P|^2 ---> t = D \cdot (P-O) / (D \cdot D)
+
+(2) P!=Q: F(t,u) = |O + tD - (P + u(Q-P))|^2
+                    = (O + tD - P - u(Q-P)) \cdot (O + tD - P - u(Q-P))
+                    = (O - P) \cdot (O - P) + t^2 (D \cdot D) + u^2 ((Q-P) \cdot (Q-P)) - 2 t D \cdot (O - P) + 2 u (Q-P) \cdot (O - P) - 2 t u D \cdot (Q-P)
+                    = |D|^2 t^2 + |Q-P|^2 u^2 + |O-P|^2 - 2 t D \cdot (O-P) + 2 u (Q-P) \cdot (O-P) - 2 t u D \cdot (Q-P)
+    So
+    \partial F/\partial u = 2 u |Q-P|^2 - 2 D \cdot (Q-P) t + 2 (Q-P) \cdot (O-P)
+    which gives u = (D \cdot (Q-P) t + (Q-P) \cdot (O-P)) / |Q-P|^2
+
+    and \partial F/\partial t = 2 t |D|^2 - 2 D \cdot (O-P) - 2 u D \cdot (Q-P)
+    which gives t = (D \cdot (O-P) + u D \cdot (Q-P)) / |D|^2
+
+    By subtitution, we get
+    u = (D \cdot (Q-P) (D \cdot (O-P) + u D \cdot (Q-P)) / |D|^2 - (Q-P) \cdot (O-P)) / |Q-P|^2
+    so u = (D \cdot (Q-P) (D \cdot (O-P)) / |D|^2 - (Q-P) \cdot (O-P)) / (|Q-P|^2 - (D \cdot (Q-P))^2 / |D|^2)
+
+    Now set a = |D|^2, b = D \cdot (Q-P), c = |Q-P|^2, d = D \cdot (O-P), e = (Q-P) \cdot (O-P)
+    Then u = (ae - bd)/(ac-b^2).
+    Substiting into the expression for t gives us t = (b * u - d) / a.
